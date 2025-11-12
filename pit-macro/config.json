@@ -1,0 +1,10 @@
+﻿{
+  "Countries": [
+    { "Code": "US", "Name": "United States" },
+    { "Code": "UK", "Name": "United Kingdom" },
+    { "Code": "CA", "Name": "Canada" },
+    { "Code": "JP", "Name": "Japan" },
+    { "Code": "DE", "Name": "Germany" },
+    { "Code": "AU", "Name": "Australia" }
+  ]
+}

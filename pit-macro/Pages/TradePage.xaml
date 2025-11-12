@@ -1,0 +1,16 @@
+﻿<Page x:Class="pit_macro.Pages.TradePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource BgDark}">
+    <Grid Margin="40">
+        <Button Content="Back"
+            HorizontalAlignment="Left" VerticalAlignment="Top"
+            Margin="0,0,0,16" Padding="8,4"
+            Click="BackButton_Click"
+            Background="{StaticResource Panel}"
+            Foreground="{StaticResource TextLight}"
+            BorderBrush="{StaticResource PanelBorder}"/>
+        <TextBlock Text="Trade Relations and Tariffs (Coming Soon)"
+               Style="{StaticResource TitleText}" Margin="0,40,0,0"/>
+    </Grid>
+</Page>

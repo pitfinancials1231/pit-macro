@@ -1,0 +1,20 @@
+{
+  "CountryCode": "GRC",
+  "CountryName": "GRC",
+  "LastUpdatedUtc": "2025-11-12 01:16 UTC",
+  "LastUpdated": "2025-11-12 01:16 UTC",
+  "CPIYoY": 2.74149045788606,
+  "CPIYoYDate": "2024-12-31",
+  "UnemploymentRate": 10.133,
+  "UnemploymentDate": "2024-12-31",
+  "CoreCPIYoY": 2.14149045788606,
+  "CoreCPIYoYDate": "2024-12-31",
+  "PPIMoM": 0.061790871490504995,
+  "PPIMoMDate": "2024-12-31",
+  "ManufacturingPMI": 48.62925477105697,
+  "ManufacturingPMIDate": "2024-12-31",
+  "ServicesPMI": 48.903403816845575,
+  "ServicesPMIDate": "2024-12-31",
+  "ConsumerConfidence": 96.2925477105697,
+  "ConsumerConfidenceDate": "2024-12-31"
+}

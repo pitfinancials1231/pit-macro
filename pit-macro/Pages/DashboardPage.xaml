@@ -1,0 +1,109 @@
+﻿<Page x:Class="pit_macro.Pages.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:oxy="http://oxyplot.org/wpf"
+      Background="{StaticResource BgDark}"
+      Loaded="Page_Loaded">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Top" Grid.Row="0">
+            <Button x:Name="BackBtn"
+                    Content="← Back"
+                    Click="BackBtn_Click"
+                    Width="88" Height="34"
+                    Margin="0,0,12,0"
+                    Background="{StaticResource Panel}"
+                    Foreground="{StaticResource TextLight}"
+                    BorderBrush="{StaticResource PanelBorder}"
+                    FontWeight="Bold"/>
+            <TextBlock x:Name="TitleText"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="{StaticResource Highlight}"
+                       VerticalAlignment="Center"/>
+            <TextBlock x:Name="StatusText"
+                       Margin="12,2,0,0"
+                       Foreground="{StaticResource TextMid}"
+                       VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Body -->
+        <Grid Grid.Row="1" Margin="0,18,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="480"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: table -->
+            <Border Grid.Column="0" Background="{StaticResource Panel}" BorderBrush="{StaticResource PanelBorder}"
+                    BorderThickness="1" CornerRadius="8" Padding="12" >
+                <DockPanel>
+                    <TextBlock Text="Macro Snapshot"
+                               DockPanel.Dock="Top"
+                               FontWeight="Bold" FontSize="16"
+                               Foreground="{StaticResource Highlight}" Margin="0,0,0,8"/>
+                    <DataGrid x:Name="MetricsGrid"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              Background="{StaticResource Panel}" Foreground="{StaticResource TextLight}"
+                              BorderBrush="{StaticResource PanelBorder}" BorderThickness="1"
+                              RowBackground="#121212" AlternatingRowBackground="#0D0D0D"
+                              ColumnHeaderHeight="32" RowHeight="28">
+                        <DataGrid.Resources>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#161616"/>
+                                <Setter Property="Foreground" Value="{StaticResource TextLight}"/>
+                                <Setter Property="BorderBrush" Value="{StaticResource PanelBorder}"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                            </Style>
+                        </DataGrid.Resources>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Metric" Binding="{Binding Metric}" Width="200"/>
+                            <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="110"/>
+                            <DataGridTextColumn Header="As Of" Binding="{Binding AsOf}" Width="120"/>
+                            <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="*"/>
+                            <DataGridTextColumn Header="Tag" Binding="{Binding Tag}" Width="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <!-- Right: chart -->
+            <Border Grid.Column="1" Background="{StaticResource Panel}" BorderBrush="{StaticResource PanelBorder}"
+                    BorderThickness="1" CornerRadius="8" Padding="12" Margin="12,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Policy vs. CB Balance Sheet (Real) vs Averages"
+                               FontWeight="Bold" FontSize="16"
+                               Foreground="{StaticResource Highlight}"/>
+                    <TextBlock x:Name="AxisSub"
+                               Margin="0,2,0,8"
+                               Foreground="{StaticResource TextMid}"
+                               Text="X: Policy tighter←→looser vs avg · Y: CB Real YoY higher↑↓lower vs avg"/>
+
+                    <oxy:PlotView x:Name="QuadrantPlot" Height="440" Margin="0,8,0,0"/>
+
+                    <Border Background="#0F0F0F" BorderBrush="{StaticResource PanelBorder}" BorderThickness="1"
+                            CornerRadius="6" Padding="8" Margin="0,8,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Legend"
+                                       Foreground="{StaticResource TextMid}" FontWeight="Bold"/>
+                            <TextBlock x:Name="LegendText"
+                                       TextWrapping="Wrap"
+                                       Foreground="{StaticResource TextLight}"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
