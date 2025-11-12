@@ -1,0 +1,17 @@
+﻿# Build folders
+bin/
+obj/
+
+# VS private cache
+.vs/
+
+# User-specific VS files
+*.user
+*.suo
+
+# Backup & cache
+*.cache
+*.vsidx
+
+# Ignore config with API keys
+pit-macro/Assets/config.json
